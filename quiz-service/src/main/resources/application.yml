@@ -1,8 +1,8 @@
-spring:
+ spring:
   application:
     name: quiz-service
   data:
     mongodb:
       uri: mongodb://localhost:27017/quizdb
-server:
+ server:
   port: 9092
