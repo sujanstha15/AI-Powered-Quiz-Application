@@ -5,7 +5,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-@Document(collection ="users")
+@Document(collection ="quizzes")
 @Setter
 @Getter
 @NoArgsConstructor
@@ -25,5 +25,6 @@ public class Quiz {
     private String imageUrl;
     private Boolean live;
     private Integer passingMarks;
+    private String categoryId;
 
 }

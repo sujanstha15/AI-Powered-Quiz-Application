@@ -21,22 +21,22 @@ public class QuizServiceApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception{
-
-		Quiz quiz= Quiz.builder()
-				.id(UUID.randomUUID().toString())
-				.title("Java basic quiz")
-				.description("This is java basic quiz")
-				.maxMarks(000)
-				.timeLimit(30)
-				.createdBy("Sujan")
-				.noOfQuestions(10)
-				.imageUrl("https://google.com")
-				.live(true)
-				.passingMarks(30)
-				.build();
-
-		Quiz saved =  quizRepository.save(quiz);
-		System.out.println("Quiz saved with " + saved.getId());
+//
+//		Quiz quiz= Quiz.builder()
+//				.id(UUID.randomUUID().toString())
+//				.title("Java basic quiz")
+//				.description("This is java basic quiz")
+//				.maxMarks(000)
+//				.timeLimit(30)
+//				.createdBy("Sujan")
+//				.noOfQuestions(10)
+//				.imageUrl("https://google.com")
+//				.live(true)
+//				.passingMarks(30)
+//				.build();
+//
+//		Quiz saved =  quizRepository.save(quiz);
+//		System.out.println("Quiz saved with " + saved.getId());
 	}
 
 }
