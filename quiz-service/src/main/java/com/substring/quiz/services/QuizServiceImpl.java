@@ -1,10 +1,13 @@
 package com.substring.quiz.services;
 
 import com.substring.quiz.collection.Quiz;
+import com.substring.quiz.dto.CategoryDto;
 import com.substring.quiz.dto.QuizDto;
 import com.substring.quiz.repositories.QuizRepository;
 import org.modelmapper.ModelMapper;
+import org.slf4j.Logger;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.UUID;
@@ -12,14 +15,19 @@ import java.util.UUID;
 @Service
 public class QuizServiceImpl implements QuizService{
 
+    private Logger logger = org.slf4j.LoggerFactory.getLogger(QuizServiceImpl.class);
+
     private final QuizRepository quizRepository;
 
     private final ModelMapper modelMapper;
 
+    private final RestTemplate restTemplate;
+
     //instead of autowired, we have created constructor parameter
-    public QuizServiceImpl(QuizRepository quizRepository, ModelMapper modelMapper) {
+    public QuizServiceImpl(QuizRepository quizRepository, ModelMapper modelMapper, RestTemplate restTemplate) {
         this.quizRepository = quizRepository;
         this.modelMapper = modelMapper;
+        this.restTemplate = restTemplate;
     }
 
     @Override
@@ -46,7 +54,12 @@ public class QuizServiceImpl implements QuizService{
         quiz.setLive(quizDto.getLive());
         quiz.setPassingMarks(quizDto.getPassingMarks());
         quiz.setCategoryId(quizDto.getCategoryId());
-
+        //validate category
+        String url = "http://localhost:9091/api/v1/categories/" + quizDto.getCategoryId();
+        logger.info(url);
+        //call to category service
+        CategoryDto category =restTemplate.getForObject(url, CategoryDto.class);
+        logger.info("Category exists: "+ category.getTitle());
         Quiz updatedQuiz = quizRepository.save(quiz);
         QuizDto quizDto1 = modelMapper.map(updatedQuiz, QuizDto.class);
         return quizDto1;
@@ -71,7 +84,20 @@ public class QuizServiceImpl implements QuizService{
     public QuizDto findById(String quizId) {
 
         Quiz quiz = quizRepository.findById(quizId).orElseThrow(()-> new RuntimeException("Quiz not found"));
-        return modelMapper.map(quiz, QuizDto.class);
+
+        QuizDto quizDto = modelMapper.map(quiz, QuizDto.class);
+        QuizDto map = modelMapper.map(quiz, QuizDto.class);
+
+        //communicate with other service
+        String categoryId = quiz.getCategoryId();
+
+        String url = "http://localhost:9091/api/v1/categories/" + categoryId;
+
+        logger.info(url);
+        //call to category service
+         CategoryDto category =restTemplate.getForObject(url, CategoryDto.class);
+         quizDto.setCategoryDto(category);
+        return quizDto;
     }
 
     @Override
